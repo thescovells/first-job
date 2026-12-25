@@ -15,6 +15,9 @@ $error = '';
 
 // Handle Actions (Create Session / Close Session)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verify_csrf_token()) {
+        $error = "Invalid security token. Please refresh and try again.";
+    } else {
     $action = $_POST['action'] ?? '';
     
     if ($action === 'create_session') {
@@ -46,6 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } catch (PDOException $e) {
             $error = "Failed to delete session.";
         }
+    }
     }
 }
 
@@ -89,7 +93,7 @@ require_once __DIR__ . '/header.php';
             <div class="flex gap-4">
                 <a href="manual.php" class="px-5 py-2.5 border border-white/10 bg-slate-800 hover:bg-slate-750 hover:text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Manual Guide</a>
                 <a href="login.php?action=logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="px-5 py-2.5 border border-red-500/20 bg-red-950/20 hover:bg-red-950/40 text-red-400 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Log Out</a>
-                <form id="logout-form" action="api.php?action=logout" method="POST" class="hidden"></form>
+                <form id="logout-form" action="api.php?action=logout" method="POST" class="hidden"><?= csrf_field() ?></form>
             </div>
         </div>
 
@@ -116,6 +120,7 @@ require_once __DIR__ . '/header.php';
                 </div>
                 
                 <form method="POST" class="space-y-4">
+                    <?= csrf_field() ?>
                     <input type="hidden" name="action" value="create_session">
                     <div>
                         <label for="session_name" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Session Name</label>
@@ -173,6 +178,7 @@ require_once __DIR__ . '/header.php';
                                 <div class="flex md:flex-col gap-2 shrink-0 w-full md:w-auto">
                                     <a href="bigscreen.php?code=<?= $s['session_code'] ?>" target="_blank" class="flex-grow md:flex-grow-0 text-center bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">Present (Big Screen)</a>
                                     <form method="POST" class="inline flex-grow md:flex-grow-0">
+                                        <?= csrf_field() ?>
                                         <input type="hidden" name="action" value="delete_session">
                                         <input type="hidden" name="session_id" value="<?= $s['id'] ?>">
                                         <button type="submit" onclick="return confirm('Delete this session and all player votes?')" class="w-full text-center border border-red-500/20 bg-red-950/10 hover:bg-red-950/30 text-red-400 font-bold px-4 py-2 rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer">Delete</button>

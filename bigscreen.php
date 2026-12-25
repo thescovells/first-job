@@ -208,6 +208,7 @@ if (isset($_SESSION['user_id']) && $session) {
         window.SESSION_CODE = <?php echo json_encode($session_code); ?>;
         window.SESSION_ID = <?php echo json_encode($session ? $session['id'] : null); ?>;
         window.IS_OWNER = <?php echo json_encode($is_owner); ?>;
+        window.CSRF_TOKEN = <?php echo json_encode(csrf_token()); ?>;
     </script>
     <script src="/first-job/assets/js/app.js"></script>
     <?php if ($session): ?>

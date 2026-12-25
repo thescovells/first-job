@@ -1,4 +1,9 @@
 .DS_Store
+config.local.php
+.env
+.vscode/
 data/*.sqlite
+data/*.sqlite3
 functional_spec.md
 table_definitions.md
+*.log

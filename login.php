@@ -41,6 +41,9 @@ if (isset($_GET['token'])) {
 
 // Handle Form Submission (Request Magic Link)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verify_csrf_token()) {
+        $error = "Invalid security token. Please refresh the page and try again.";
+    } else {
     $email = trim($_POST['email'] ?? '');
 
     if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -96,6 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = "Error generating magic link. Please try again.";
         }
     }
+    }
 }
 
 $app_slug = 'first-job';
@@ -138,6 +142,7 @@ require_once __DIR__ . '/header.php';
         <?php endif; ?>
 
         <form method="POST" action="login.php" class="space-y-6">
+            <?php echo csrf_field(); ?>
             <div>
                 <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-350 mb-2">Email Address</label>
                 <input type="email" name="email" id="email" required placeholder="name@domain.com" class="block w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg shadow-inner text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors sm:text-sm font-sans">

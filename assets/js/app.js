@@ -133,7 +133,7 @@ const App = {
                 if (this.sessionId) formData.append('sid', this.sessionId);
                 if (this.participantId) formData.append('participant_id', this.participantId);
 
-                const res = await fetch('api.php', { method: 'POST', body: formData });
+                const res = await fetch('api.php', { method: 'POST', headers: { 'X-CSRF-Token': window.CSRF_TOKEN || '' }, body: formData });
                 const result = await res.json();
                 if (result.success) {
                     this.participantId = result.participant_id;
@@ -273,7 +273,7 @@ const App = {
             icon.className = "w-24 h-24 rounded-full mx-auto flex items-center justify-center text-5xl bg-slate-700/50 text-slate-400";
         }
 
-        const res = await fetch('api.php', { method: 'POST', body: formData });
+        const res = await fetch('api.php', { method: 'POST', headers: { 'X-CSRF-Token': window.CSRF_TOKEN || '' }, body: formData });
         const result = await res.json();
         
         if (result.success) {
@@ -313,7 +313,7 @@ const App = {
         if (this.sessionCode) formData.append('code', this.sessionCode);
         if (this.sessionId) formData.append('sid', this.sessionId);
         
-        const res = await fetch('api.php', { method: 'POST', body: formData });
+        const res = await fetch('api.php', { method: 'POST', headers: { 'X-CSRF-Token': window.CSRF_TOKEN || '' }, body: formData });
         const result = await res.json();
         if (result.success) {
             await this.poll();

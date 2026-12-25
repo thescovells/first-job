@@ -1,0 +1,15 @@
+{
+  "slug": "first-job",
+  "name": "First Job",
+  "tagline": "EVP & Rapport Guessing Game",
+  "category": "Cognitive Jamming",
+  "pillar": "Cognitive Jamming",
+  "image_url": "assets/cards/first-job.png",
+  "insight_text": "Building rapport with workmates when building employee value propositions (EVPs) together is key. The 'First Job' game creates a safe, high-energy opportunity to learn about workmates and get an insight into their background and personality, bypassing typical superficial office talk.",
+  "what_it_does": "A live, Kahoot-style team guessing game crowdsourced from workshop participants' real first jobs to level hierarchies and spark authentic stories.",
+  "how_it_works": "Facilitators launch a game room and project the Big Screen QR code. Players submit their very first job, then race a 20-second timer each round to guess which real first job belongs to each colleague versus plausible decoys.",
+  "version": "1.1.0",
+  "status": "Launched",
+  "github_link": "https://github.com/thescovells/first-job",
+  "live_link": "/first-job/"
+}

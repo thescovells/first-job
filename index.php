@@ -306,6 +306,7 @@ if (!empty($session_code)) {
         <script>
             window.SESSION_CODE = <?php echo json_encode($session_code); ?>;
             window.SESSION_ID = <?php echo json_encode($session ? $session['id'] : null); ?>;
+            window.CSRF_TOKEN = <?php echo json_encode(csrf_token()); ?>;
         </script>
         <script src="/first-job/assets/js/app.js"></script>
     </body>
